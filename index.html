@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Main Page</title>
+    <script>
+      // Check if the user is authenticated
+      function checkAuthentication() {
+        //ambil session dari localStorage
+        const session = localStorage.getItem('loginSession');
+        // jika session tidak ada, return null
+        if (!session) {
+          return null;
+        }
+        // jika session ada, cek apakah sudah expired
+        const { token, expirationTime } = JSON.parse(session);
+        if ( Date.now() > expirationTime) {
+          localStorage.removeItem('loginSession');
+          return null;
+        }
+        return token;
+      }
+
+      const token = checkAuthentication();
+      if (!token) {
+        console.log('User is not authenticated, redirecting to login page...');
+        window.location.replace('/login.html');
+      }
+
+      console.log('User is authenticated, loading main page...');
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+
+  <body>
+    <div id="app">hello world</div>
+      <div>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
